@@ -1,0 +1,122 @@
+---
+import SpotlightCard from "../components/SpotlightCard.jsx";
+import TechIcon from "../components/TechIcon.tsx";
+
+const links = {
+  react: "https://react.dev",
+  js: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+  postgresql: "https://www.postgresql.org",
+  mongodb: "https://www.mongodb.com",
+  nextjs: "https://nextjs.org",
+  astro: "https://docs.astro.build",
+  django: "https://docs.djangoproject.com/",
+  flutter: "https://docs.flutter.dev/",
+  firebase: "https://firebase.google.com",
+  html5: "https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5",
+};
+---
+
+<div id="Herramientas" class="flex justify-center items-center">
+  <h1 class="text-white text-5xl p-30">Herramientas y tecnologías:</h1>
+</div>
+<section class="flex justify-center items-center">
+  <nav class="grid grid-cols-5 grid-rows-3 gap-4">
+    <a href={links.react} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="react" className="h-11 w-11" />
+      </SpotlightCard>
+    </a>
+    <a href={links.js} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="js" className="h-11 w-11" />
+      </SpotlightCard>
+    </a>
+    <a href={links.postgresql} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="postgresql" className="h-11 w-11" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.mongodb} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="mongodb" className="h-11 w-11" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.nextjs} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="nextjs" className="h-11 w-11" variant="dark" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.astro} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="astro" className="h-11 w-11" variant="dark" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.django} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="django" className="h-11 w-11" variant="dark" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.flutter} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="flutter" className="h-11 w-11" variant="dark" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.firebase} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="firebase" className="h-11 w-11" variant="dark" />
+      </SpotlightCard>
+    </a>
+
+    <a href={links.html5} target="_blank" rel="noopener noreferrer">
+      <SpotlightCard
+        client:load
+        className="custom-spotlight-card"
+        spotlightColor="rgba(0, 229, 255, 0.2)"
+      >
+        <TechIcon name="html5" className="h-11 w-11 " variant="dark" />
+      </SpotlightCard>
+    </a>
+  </nav>
+</section>

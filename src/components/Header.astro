@@ -1,0 +1,26 @@
+---
+import PillNav from "./PillNav";
+const logo =
+  "https://images.vexels.com/media/users/3/211367/isolated/preview/2747cfb9e3b7520b0d6a1a55b84224ee-magic-crescent-moon-icon.png";
+---
+
+<header class="flex justify-between items-center pl-80 py-3 w-[1120px]">
+  <PillNav
+    client:load
+    logo={logo}
+    logoAlt="Company Logo"
+    items={[
+      { label: "Home", href: "#home" },
+      { label: "Herramientas", href: "#Herramientas" },
+      { label: "Contacto", href: "#Contacto" },
+    ]}
+    activeHref="/"
+    className="custom-nav"
+    ease="power2.easeOut"
+    baseColor="#000000"
+    pillColor="#ffffff"
+    hoveredPillTextColor="#ffffff"
+    pillTextColor="#000000"
+    onMobileMenuClick={() => {}}
+  />
+</header>
