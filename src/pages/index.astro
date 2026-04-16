@@ -4,13 +4,16 @@ import Header from "../components/Header.astro";
 import Layout from "../layouts/Layout.astro";
 import Particles from "../components/Particles.jsx";
 import Stack from "../components/Stack.astro";
+import Projects from "../components/Projects.astro";
 import Contacto from "../components/Contacto.astro";
 ---
 
 <Layout>
 	<main>
 		<section id="home" class="relative w-full mx-auto">
-			<div style={{ width: "100%", height: "600px", position: "absolute" }}>
+			<div
+				style={{ width: "100%", height: "600px", position: "absolute" }}
+			>
 				<Particles
 					client:load
 					className="w-full h-full -z-30"
@@ -25,17 +28,39 @@ import Contacto from "../components/Contacto.astro";
 				/>
 			</div>
 
-			<div class="text-white justify-center items-center p-60">
+			<div
+				class="text-white justify-center items-center p-60 z-20 relative text-center"
+			>
 				<h1 class="text-6xl py-10">Soy Francisco Muñoz</h1>
 				<h2 class="text-3xl">
-					Estudiante de Ingeniería civil en informática, desarrollador full
-					stack,
+					Estudiante de Ingeniería civil en informática, desarrollador
+					full stack y DevOps
 				</h2>
-				<h2 class="text-3xl">aficionado por la ciencia y la tecnología</h2>
+				<h2 class="text-3xl">
+					aficionado por la ciencia y la tecnología
+				</h2>
 			</div>
 		</section>
-		<Stack />
-		<div class="flex justify-center">
+		<div class="relative w-full py-10">
+			<!-- Animated/fixed science fiction background -->
+			<div
+				class="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none"
+			>
+			</div>
+
+			<!-- Gradient overlays to blend with the rest of the dark site (edges) -->
+			<div
+				class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)] pointer-events-none"
+			>
+			</div>
+
+			<div class="relative z-10 w-full flex flex-col items-center">
+				<Stack />
+				<Projects />
+			</div>
+		</div>
+
+		<div class="flex justify-center mt-32 mb-40 relative z-20">
 			<Contacto />
 		</div>
 	</main>

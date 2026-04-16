@@ -2,121 +2,109 @@
 import SpotlightCard from "../components/SpotlightCard.jsx";
 import TechIcon from "../components/TechIcon.tsx";
 
-const links = {
-  react: "https://react.dev",
-  js: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-  postgresql: "https://www.postgresql.org",
-  mongodb: "https://www.mongodb.com",
-  nextjs: "https://nextjs.org",
-  astro: "https://docs.astro.build",
-  django: "https://docs.djangoproject.com/",
-  flutter: "https://docs.flutter.dev/",
-  firebase: "https://firebase.google.com",
-  html5: "https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5",
-};
+const webDev = [
+  { name: "reactjs", fallback: "react", link: "https://react.dev", label: "React", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+  { name: "nodejs", link: "https://nodejs.org", label: "Node.js", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+  { name: "js", link: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", label: "JavaScript" },
+  { name: "postgresql", link: "https://www.postgresql.org", label: "PostgreSQL" },
+  { name: "mongodb", link: "https://www.mongodb.com", label: "MongoDB" },
+  { name: "nextjs", link: "https://nextjs.org", label: "Next.js", variant: "dark" },
+  { name: "prisma", link: "https://www.prisma.io/", label: "Prisma", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" },
+  { name: "astro", link: "https://docs.astro.build", label: "Astro", variant: "dark" },
+  { name: "django", link: "https://docs.djangoproject.com/", label: "Django", variant: "dark" },
+  { name: "flutter", link: "https://docs.flutter.dev/", label: "Flutter", variant: "dark" },
+  { name: "firebase", link: "https://firebase.google.com", label: "Firebase", variant: "dark" },
+  { name: "html5", link: "https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5", label: "HTML5", variant: "dark" },
+];
+
+const sciML = [
+  { name: "python", link: "https://www.python.org", label: "Python", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+  { name: "root", link: "https://root.cern.ch/", label: "ROOT", img: "/images/root_logo.png" },
+  { name: "htcondor", link: "https://htcondor.org/", label: "HTCondor", img: "/images/htcondor_logo.png" },
+  { name: "pandas", link: "https://pandas.pydata.org/", label: "Pandas", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
+  { name: "tensorflow", link: "https://www.tensorflow.org/", label: "TensorFlow", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" },
+  { name: "scikitlearn", link: "https://scikit-learn.org/", label: "scikit-learn", img: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" },
+];
+
+const devOps = [
+  { name: "docker", link: "https://www.docker.com/", label: "Docker" },
+  { name: "kubernetes", link: "https://kubernetes.io/", label: "Kubernetes" },
+  { name: "ansible", link: "https://www.ansible.com/", label: "Ansible", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg" },
+  { name: "terraform", link: "https://www.terraform.io/", label: "Terraform", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg" },
+  { name: "grafana", link: "https://grafana.com/", label: "Grafana", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg" },
+  { name: "nginx", link: "https://nginx.org/", label: "Nginx", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" },
+];
 ---
 
-<div id="Herramientas" class="flex justify-center items-center">
-  <h1 class="text-white text-5xl p-30">Herramientas y tecnologías:</h1>
+<div id="Herramientas" class="flex flex-col justify-center items-center w-full max-w-6xl mx-auto z-20 relative mt-20">
+  <h1 class="text-white text-5xl p-10 mt-10">Herramientas y tecnologías:</h1>
+
+  {/* Web Dev Section */}
+  <h2 class="text-cyan-400 text-3xl font-semibold mb-6 mt-4 w-full text-center">Web Dev</h2>
+  <section class="flex justify-center items-center w-full mb-12">
+    <nav class="flex flex-wrap justify-center gap-4">
+      {webDev.map(tech => (
+        <a href={tech.link} target="_blank" rel="noopener noreferrer" title={tech.label}>
+          <SpotlightCard
+            client:load
+            className="custom-spotlight-card flex flex-col items-center justify-center p-4 w-28 h-28"
+            spotlightColor="rgba(0, 229, 255, 0.2)"
+          >
+            {tech.img ? (
+              <img src={tech.img} alt={tech.label} class="h-10 w-10 mb-2 object-contain" />
+            ) : (
+              <TechIcon name={tech.name} className="h-10 w-10 mb-2" variant={(tech as any).variant} />
+            )}
+            <span class="text-white text-xs opacity-80 mt-auto">{tech.label}</span>
+          </SpotlightCard>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  {/* Science / ML Section */}
+  <h2 class="text-cyan-400 text-3xl font-semibold mb-6 w-full text-center">Science / Machine Learning</h2>
+  <section class="flex justify-center items-center w-full mb-12">
+    <nav class="flex flex-wrap justify-center gap-4">
+      {sciML.map(tech => (
+        <a href={tech.link} target="_blank" rel="noopener noreferrer" title={tech.label}>
+          <SpotlightCard
+            client:load
+            className="custom-spotlight-card flex flex-col items-center justify-center p-4 w-28 h-28"
+            spotlightColor="rgba(0, 229, 255, 0.2)"
+          >
+            {tech.img ? (
+              <img src={tech.img} alt={tech.label} class="h-10 w-10 mb-2 object-contain" />
+            ) : (
+              <TechIcon name={tech.name} className="h-10 w-10 mb-2" />
+            )}
+            <span class="text-white text-xs opacity-80 mt-auto text-center">{tech.label}</span>
+          </SpotlightCard>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  {/* DevOps Section */}
+  <h2 class="text-cyan-400 text-3xl font-semibold mb-6 w-full text-center">DevOps</h2>
+  <section class="flex justify-center items-center w-full mb-12">
+    <nav class="flex flex-wrap justify-center gap-4">
+      {devOps.map(tech => (
+        <a href={tech.link} target="_blank" rel="noopener noreferrer" title={tech.label}>
+          <SpotlightCard
+            client:load
+            className="custom-spotlight-card flex flex-col items-center justify-center p-4 w-28 h-28"
+            spotlightColor="rgba(0, 229, 255, 0.2)"
+          >
+            {tech.img ? (
+              <img src={tech.img} alt={tech.label} class="h-10 w-10 mb-2 object-contain" />
+            ) : (
+              <TechIcon name={tech.name} className="h-10 w-10 mb-2" />
+            )}
+            <span class="text-white text-xs opacity-80 mt-auto text-center">{tech.label}</span>
+          </SpotlightCard>
+        </a>
+      ))}
+    </nav>
+  </section>
 </div>
-<section class="flex justify-center items-center">
-  <nav class="grid grid-cols-5 grid-rows-3 gap-4">
-    <a href={links.react} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="react" className="h-11 w-11" />
-      </SpotlightCard>
-    </a>
-    <a href={links.js} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="js" className="h-11 w-11" />
-      </SpotlightCard>
-    </a>
-    <a href={links.postgresql} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="postgresql" className="h-11 w-11" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.mongodb} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="mongodb" className="h-11 w-11" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.nextjs} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="nextjs" className="h-11 w-11" variant="dark" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.astro} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="astro" className="h-11 w-11" variant="dark" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.django} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="django" className="h-11 w-11" variant="dark" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.flutter} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="flutter" className="h-11 w-11" variant="dark" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.firebase} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="firebase" className="h-11 w-11" variant="dark" />
-      </SpotlightCard>
-    </a>
-
-    <a href={links.html5} target="_blank" rel="noopener noreferrer">
-      <SpotlightCard
-        client:load
-        className="custom-spotlight-card"
-        spotlightColor="rgba(0, 229, 255, 0.2)"
-      >
-        <TechIcon name="html5" className="h-11 w-11 " variant="dark" />
-      </SpotlightCard>
-    </a>
-  </nav>
-</section>

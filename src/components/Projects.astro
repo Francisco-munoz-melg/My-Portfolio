@@ -1,0 +1,161 @@
+---
+import SpotlightCard from "./SpotlightCard.jsx";
+
+const categories = [
+  {
+    title: "Proyectos Académicos",
+    projects: [
+      {
+        title: "Urban Sensor",
+        description:
+          "Junto a un equipo desarrollamos una aplicación web full-stack que permite a las autoridades reportar incidentes urbanos directamente a su municipalidad local para su resolución. El proyecto fue construido utilizando una solución de bases de datos híbrida, con PostgreSQL para datos relacionales y MongoDB para datos no relacionales.",
+        tech: ["React", "Django REST Framework", "PostgreSQL", "MongoDB"],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image: "/images/Projects/urban_sensor.jpeg",
+      },
+      {
+        title: "Lilium app",
+        description:
+          "Proyecto móvil que fue diseñado con el propósito de grabar y evidenciar casos de bullying para estudiantes y empleados",
+        tech: ["Flutter", "Firebase", "Supabase"],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image: "/images/Projects/lilium_app.jpeg",
+        imageFit: "contain",
+      },
+      {
+        title: "Marketfood",
+        description:
+          "Contribuí al desarrollo de una plataforma web B2B que permite a las empresas subir sus productos y también comprar a otras empresas. Además, desarrollé e implementé nuevas funciones y ayudé a rediseñar completamente el sitio web utilizando React y prototipos en Figma.",
+        tech: ["React", "PostgreSQL", "Django REST Framework"],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image: "/images/Projects/MARKETFOOD.jpeg",
+      },
+      {
+        title: "Sentinel",
+        description:
+          "Junto a un equipo desarrollamos un sistema web y móvil integrado que mejoró las funcionalidades de la aplicación Lilium. Creé un panel de control para el sitio web que permite al departamento de recursos humanos crear y monitorear los casos de acoso, además de permitir que otros roles creen y editen encuestas dirigidas a los empleados.",
+        tech: ["Next.js", "React", "Firebase"],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image: "/images/Projects/sentinel.jpeg",
+      },
+    ],
+  },
+  {
+    title: "Práctica Profesional",
+    projects: [
+      {
+        title: "IAMS",
+        description:
+          "Junto a mi supervisor, desarrollé IAMS, un sistema de gestión de alarmas en tiempo real para el Observatorio ALMA. Creé una solución integral que normaliza alertas de diversas fuentes y automatiza la creación de tickets en Jira, permitiendo al equipo de operaciones centralizar el monitoreo crítico, gestionar métricas de sensores y generar reportes estadísticos automáticos.",
+        tech: [
+          "React",
+          "Express JS",
+          "Node.js",
+          "PostgreSQL",
+          "TimescaleDB",
+          "Grafana",
+          "Nginx",
+        ],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image: "/images/Projects/iams.jpeg",
+      },
+    ],
+  },
+  {
+    title: "Proyectos Personales",
+    projects: [
+      {
+        title: "SIMA",
+        description:
+          "Desarrollé SIMA (Sistema de Minutas Alimentarias), una aplicación web integral diseñada para optimizar el trabajo de profesionales de la nutrición. La plataforma permite la gestión de pacientes, automatiza los cálculos exactos de macronutrientes y agiliza la creación de minutas dietéticas personalizadas mediante una interfaz intuitiva con categorización de alimentos.",
+        tech: ["React", "Express JS", "Node.js", "MongoDB", "Redis"],
+        github: "https://github.com/francisco-munoz25",
+        live: "#",
+        image:
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2670&auto=format&fit=crop",
+      },
+    ],
+  },
+];
+---
+
+<div id="Proyectos" class="flex flex-col justify-center items-center mt-20 w-full mb-20 relative z-10">
+  <h1 class="text-white text-5xl p-10 font-bold drop-shadow-md">Proyectos</h1>
+
+  <div class="flex flex-col w-full max-w-6xl px-4 gap-16">
+    {
+      categories.map((category) => (
+        <div class="w-full">
+          <h2 class="text-3xl font-bold text-cyan-400 mb-8 pb-4 capitalize border-b border-cyan-400/20">{category.title}</h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full">
+            {category.projects.map((project) => (
+              <SpotlightCard
+                client:load
+                className="custom-spotlight-card h-full flex flex-col p-6 border border-white/10 rounded-2xl bg-[#0a0a0a]/80 backdrop-blur-md"
+                spotlightColor="rgba(0, 229, 255, 0.15)"
+              >
+                <div class="flex flex-col h-full text-white w-full group">
+                  {project.image && (
+                    <div class="w-full h-48 sm:h-64 mb-6 rounded-xl overflow-hidden shadow-lg border border-white/10 relative bg-white/5 flex items-center justify-center">
+                      <div class="absolute inset-0 bg-cyan-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none" />
+                      <img
+                        src={project.image}
+                        alt={`${project.title} Preview`}
+                        class={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                          project.imageFit === "contain"
+                            ? "object-contain p-4"
+                            : "object-cover"
+                        }`}
+                      />
+                    </div>
+                  )}
+                  <h2 class="text-2xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">{project.title}</h2>
+                  <p class="text-gray-300 mb-6 flex-grow text-[15px] sm:text-base leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((tech) => (
+                      <span class="text-xs font-medium px-2 py-1 rounded-md bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div class="flex gap-4 mt-auto pt-4 border-t border-white/10">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-cyan-400 transition-colors text-sm font-semibold tracking-wider uppercase flex items-center gap-1"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                      GitHub
+                    </a>
+                    {project.live !== "#" && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:text-cyan-400 transition-colors text-sm font-semibold tracking-wider uppercase flex items-center gap-1"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
